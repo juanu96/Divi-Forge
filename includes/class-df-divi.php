@@ -23,4 +23,43 @@ final class DF_Divi {
     $v = self::get_builder_version();
     return version_compare($v, '5.0.0', '>=');
   }
+
+  /**
+   * Detecta request de Visual Builder (Divi 4/5) en frontend/admin/AJAX.
+   */
+  public static function is_visual_builder_request(): bool {
+    if (function_exists('et_core_is_fb_enabled') && et_core_is_fb_enabled()) {
+      return true;
+    }
+
+    if (function_exists('et_fb_is_enabled') && et_fb_is_enabled()) {
+      return true;
+    }
+
+    if (defined('ET_FB_ENABLED') && ET_FB_ENABLED) {
+      return true;
+    }
+
+    $et_fb = $_REQUEST['et_fb'] ?? null;
+    if ($et_fb !== null) {
+      $raw = is_string($et_fb) ? wp_unslash($et_fb) : (string) $et_fb;
+      $val = strtolower(trim((string) $raw));
+      if (in_array($val, ['1', 'true', 'on', 'yes'], true)) {
+        return true;
+      }
+    }
+
+    if (defined('DOING_AJAX') && DOING_AJAX) {
+      $action = isset($_REQUEST['action']) ? sanitize_key(wp_unslash((string) $_REQUEST['action'])) : '';
+      if ($action !== '' && (
+        strpos($action, 'et_fb') === 0 ||
+        strpos($action, 'et_builder') === 0 ||
+        strpos($action, 'divi') === 0
+      )) {
+        return true;
+      }
+    }
+
+    return false;
+  }
 }

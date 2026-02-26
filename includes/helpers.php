@@ -26,6 +26,7 @@ final class DF_Helpers {
         'upload', 'image' => 'upload',
         'yes_no', 'toggle' => 'yes_no_button',
         'select' => 'select',
+        'range' => 'range',
         default => 'text',
       };
 
@@ -39,8 +40,16 @@ final class DF_Helpers {
         'tab_slug'        => $f['tab_slug'] ?? 'general',
       ];
 
-      if ($divi_type === 'select') {
-        $field['options'] = is_array($f['options'] ?? null) ? $f['options'] : [];
+      $has_custom_options = is_array($f['options'] ?? null);
+      if ($has_custom_options) {
+        $field['options'] = $f['options'];
+      } elseif ($divi_type === 'select') {
+        $field['options'] = [];
+      } elseif ($divi_type === 'yes_no_button') {
+        $field['options'] = [
+          'off' => esc_html__('No', 'divi-forge'),
+          'on'  => esc_html__('Yes', 'divi-forge'),
+        ];
       }
 
       // ✅ Inyección de defaults (ej computed_affects)

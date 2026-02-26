@@ -1,0 +1,280 @@
+.df-tour-acc {
+  --df-collapsed-width: 200px;
+  --df-open-width: 900px;
+  --df-item-height: clamp(260px, 30vw, 580px);
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  height: var(--df-item-height);
+  max-height: var(--df-item-height);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+
+.df-tour-acc__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 var(--df-collapsed-width);
+  min-width: var(--df-collapsed-width);
+  min-height: var(--df-item-height);
+  height: var(--df-item-height);
+  max-height: var(--df-item-height);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  transition: flex-basis 0.35s ease, min-width 0.35s ease;
+}
+
+.df-tour-acc:not(.has-open) .df-tour-acc__item {
+  flex: 1 1 0;
+}
+
+.df-tour-acc__item.is-open {
+  flex: 1 1 var(--df-open-width);
+  min-width: min(var(--df-open-width), 100%);
+}
+
+.df-tour-acc__trigger {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.df-tour-acc__item.is-open .df-tour-acc__trigger {
+  flex: 0 0 33.333%;
+  width: 33.333%;
+}
+
+.df-tour-acc__media {
+  position: relative;
+  display: block;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.df-tour-acc__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.df-tour-acc__img--placeholder {
+  background: linear-gradient(135deg, #e8ebef 0%, #cfd6df 100%);
+}
+
+.df-tour-acc__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.68) 72%);
+  border-radius: 20px;
+}
+
+.df-tour-acc__trigger-text {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.df-tour-acc__chev {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  opacity: 0.9;
+  flex: 0 0 auto;
+}
+
+.df-tour-acc__trigger[aria-expanded="true"] .df-tour-acc__chev {
+  transform: rotate(-135deg);
+}
+
+.df-tour-acc__panel {
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  max-height: 100%;
+  opacity: 0;
+  overflow: hidden;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  transition: width 0.35s ease, opacity 0.2s ease;
+}
+
+.df-tour-acc__panel.is-open {
+  width: 66.667%;
+  opacity: 1;
+}
+
+.df-tour-acc__panel-inner {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 24px;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.df-tour-acc__panel.is-open .df-tour-acc__panel-inner {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.df-tour-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.df-tour-card__title {
+  margin: 0;
+  font-size: clamp(28px, 2.2vw, 42px);
+  line-height: 1.08;
+  color: #178b96;
+}
+
+.df-tour-card__desc p {
+  margin: 0 0 12px;
+}
+
+.df-tour-card__desc {
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+/* Visual Builder puede inyectar estilos globales y un canvas más angosto.
+   Forzamos el layout horizontal estable para que no "se quiebre" en edición. */
+body.et-fb .df-tour-acc,
+body.et-fb-root-ancestor .df-tour-acc,
+.et-fb-root-ancestor .df-tour-acc {
+  display: flex !important;
+  grid-template-columns: none !important;
+  height: var(--df-item-height) !important;
+  max-height: var(--df-item-height) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+body.et-fb .df-tour-acc__item,
+body.et-fb-root-ancestor .df-tour-acc__item,
+.et-fb-root-ancestor .df-tour-acc__item,
+body.et-fb .df-tour-acc__item.is-open,
+body.et-fb-root-ancestor .df-tour-acc__item.is-open,
+.et-fb-root-ancestor .df-tour-acc__item.is-open {
+  display: flex !important;
+  height: var(--df-item-height) !important;
+  max-height: var(--df-item-height) !important;
+}
+
+body.et-fb .df-tour-acc__trigger,
+body.et-fb-root-ancestor .df-tour-acc__trigger,
+.et-fb-root-ancestor .df-tour-acc__trigger {
+  height: 100% !important;
+}
+
+body.et-fb .df-tour-acc__media,
+body.et-fb-root-ancestor .df-tour-acc__media,
+.et-fb-root-ancestor .df-tour-acc__media {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+}
+
+body.et-fb .df-tour-acc__img,
+body.et-fb-root-ancestor .df-tour-acc__img,
+.et-fb-root-ancestor .df-tour-acc__img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+}
+
+@media (max-width: 1200px) {
+  .df-tour-acc {
+    --df-collapsed-width: 130px;
+    --df-open-width: 760px;
+    --df-item-height: clamp(240px, 36vw, 300px);
+  }
+}
+
+@media (max-width: 767px) {
+  .df-tour-acc {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .df-tour-acc__item,
+  .df-tour-acc__item.is-open {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-width: 0;
+    flex: none;
+    display: block;
+  }
+
+  .df-tour-acc__trigger {
+    width: 100%;
+    flex: none;
+  }
+  
+  .df-tour-acc__item.is-open .df-tour-acc__trigger {
+    width: 100%;
+    flex: none;
+  }
+
+  .df-tour-acc__media {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .df-tour-acc__panel,
+  .df-tour-acc__panel.is-open {
+    width: 100%;
+    opacity: 1;
+    border-left: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .df-tour-acc__panel-inner {
+    min-width: 0;
+    transform: none;
+    opacity: 1;
+    padding: 18px;
+  }
+
+  .df-tour-card__title {
+    font-size: 28px;
+  }
+}

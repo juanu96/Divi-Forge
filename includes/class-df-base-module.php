@@ -23,6 +23,19 @@ abstract class DF_Base_Module extends ET_Builder_Module
 
     $this->name = $this->df_def['name'] ?? 'Divi Forge Module';
     $this->slug = $this->df_def['slug'] ?? sanitize_key($this->name);
+    $this->type = $this->df_def['type'] ?? 'regular';
+
+    if (!empty($this->df_def['child_slug'])) {
+      $this->child_slug = sanitize_key((string) $this->df_def['child_slug']);
+    }
+
+    if (!empty($this->df_def['allowed_child_types']) && is_array($this->df_def['allowed_child_types'])) {
+      $this->allowed_child_types = array_values(array_filter(array_map('sanitize_key', $this->df_def['allowed_child_types'])));
+    }
+
+    if (!empty($this->df_def['child_item_text'])) {
+      $this->child_item_text = (string) $this->df_def['child_item_text'];
+    }
 
     /**
      * ✅ FIX: Divi 4 VB sin bundle React = muestra texto rawContentProcessor.
@@ -61,6 +74,17 @@ abstract class DF_Base_Module extends ET_Builder_Module
     $render_slug = $render_slug ?: $this->slug;
 
     DF_Assets::enqueue_for_module($this->df_def, $render_slug);
+
+    // En VB, algunos parent/child llegan como "[Object Object]".
+    // Preferimos $this->content cuando existe para recuperar el shortcode real.
+    if (
+      (!is_string($content) || stripos((string) $content, '[object object]') !== false) &&
+      isset($this->content) &&
+      is_string($this->content) &&
+      $this->content !== ''
+    ) {
+      $content = $this->content;
+    }
 
     $props = is_array($this->props) ? $this->props : [];
 

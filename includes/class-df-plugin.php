@@ -21,6 +21,16 @@ final class DF_Plugin
     // Load module definitions
     $this->load_modules_from_dir(DF_PATH . 'modules');
 
+    // En VB, forzamos enqueue de assets de todos los módulos para que el canvas del editor
+    // tenga CSS/JS aunque el render ocurra por AJAX.
+    add_action('wp_enqueue_scripts', function () {
+      $this->enqueue_visual_builder_assets();
+    }, 99);
+
+    add_action('admin_enqueue_scripts', function () {
+      $this->enqueue_visual_builder_assets();
+    }, 99);
+
     // Dual target boot
     if (DF_Divi::is_v5()) {
       // Divi 5 Native
@@ -68,6 +78,28 @@ final class DF_Plugin
 
     foreach ($this->registry->all() as $def) {
       DF_Module_Factory::register_divi_module($def);
+    }
+  }
+
+  private function enqueue_visual_builder_assets(): void
+  {
+    if (!DF_Divi::is_visual_builder_request()) return;
+
+    foreach ($this->registry->all() as $def) {
+      DF_Assets::enqueue_for_module($def, sanitize_key((string) ($def['slug'] ?? '')));
+
+      $children = $def['children'] ?? [];
+      if (!is_array($children)) continue;
+
+      foreach ($children as $child_def) {
+        if (!is_array($child_def)) continue;
+        $child_def['__path'] = $def['__path'] ?? '';
+
+        DF_Assets::enqueue_for_module(
+          $child_def,
+          sanitize_key((string) ($child_def['slug'] ?? ''))
+        );
+      }
     }
   }
 }
