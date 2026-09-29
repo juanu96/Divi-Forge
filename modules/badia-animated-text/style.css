@@ -1,0 +1,289 @@
+.df-bat {
+  --df-bat-gap: 18px;
+  --df-bat-first-max: 100%;
+  --df-bat-second-max: 100%;
+  --df-bat-line-width: 100%;
+  --df-bat-line-x: 0px;
+  --df-bat-line-y: 0px;
+  --df-bat-line-rotation: 0deg;
+  --df-bat-line-opacity: 1;
+  --df-bat-duration: 850ms;
+  --df-bat-delay: 0ms;
+  --df-bat-line-delay: 180ms;
+  --df-bat-distance: 36px;
+  --df-bat-easing: cubic-bezier(.22, 1, .36, 1);
+  --df-bat-eyebrow-line-color: #df030d;
+  --df-bat-eyebrow-line-width: 10px;
+  --df-bat-eyebrow-line-thickness: 1px;
+  --df-bat-eyebrow-line-gap: 7px;
+  --df-bat-eyebrow-spacing: 14px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.df-bat,
+.df-bat * {
+  box-sizing: border-box;
+}
+
+.df-bat__eyebrow {
+  align-items: center;
+  color: var(--df-bat-eyebrow-line-color);
+  display: flex;
+  gap: var(--df-bat-eyebrow-line-gap);
+  margin: 0 0 var(--df-bat-eyebrow-spacing);
+  width: 100%;
+}
+
+.df-bat__eyebrow::before,
+.df-bat__eyebrow::after {
+  background: var(--df-bat-eyebrow-line-color);
+  content: "";
+  display: block;
+  flex: 0 0 var(--df-bat-eyebrow-line-width);
+  height: var(--df-bat-eyebrow-line-thickness);
+}
+
+.df-bat__eyebrow-text {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.df-bat--eyebrow-start .df-bat__eyebrow {
+  justify-content: flex-start;
+}
+
+.df-bat--eyebrow-center .df-bat__eyebrow {
+  justify-content: center;
+}
+
+.df-bat--eyebrow-end .df-bat__eyebrow {
+  justify-content: flex-end;
+}
+
+.df-bat.has-no-eyebrow-lines .df-bat__eyebrow::before,
+.df-bat.has-no-eyebrow-lines .df-bat__eyebrow::after {
+  display: none;
+}
+
+.df-bat__inner {
+  display: flex;
+  gap: var(--df-bat-gap);
+  width: 100%;
+}
+
+.df-bat--right .df-bat__inner,
+.df-bat--left .df-bat__inner {
+  flex-direction: row;
+}
+
+.df-bat--top .df-bat__inner,
+.df-bat--bottom .df-bat__inner {
+  flex-direction: column;
+}
+
+.df-bat--left .df-bat__text-one,
+.df-bat--top .df-bat__text-one {
+  order: 2;
+}
+
+.df-bat--left .df-bat__second-wrap,
+.df-bat--top .df-bat__second-wrap {
+  order: 1;
+}
+
+.df-bat--content-start .df-bat__inner {
+  justify-content: flex-start;
+}
+
+.df-bat--content-center .df-bat__inner {
+  justify-content: center;
+}
+
+.df-bat--content-end .df-bat__inner {
+  justify-content: flex-end;
+}
+
+.df-bat--text-left .df-bat__inner {
+  text-align: left;
+}
+
+.df-bat--text-center .df-bat__inner {
+  text-align: center;
+}
+
+.df-bat--text-right .df-bat__inner {
+  text-align: right;
+}
+
+.df-bat--items-start .df-bat__inner {
+  align-items: flex-start;
+}
+
+.df-bat--items-center .df-bat__inner {
+  align-items: center;
+}
+
+.df-bat--items-end .df-bat__inner {
+  align-items: flex-end;
+}
+
+.df-bat--items-baseline .df-bat__inner {
+  align-items: baseline;
+}
+
+.df-bat__text-one {
+  max-width: var(--df-bat-first-max);
+  min-width: 0;
+}
+
+.df-bat__second-wrap {
+  position: relative;
+  z-index: 0;
+  max-width: var(--df-bat-second-max);
+  min-width: 0;
+}
+
+.df-bat__text-one > :first-child,
+.df-bat__text-two > :first-child {
+  margin-top: 0;
+}
+
+.df-bat__text-one > :last-child,
+.df-bat__text-two > :last-child {
+  margin-bottom: 0;
+}
+
+.df-bat__text-two {
+  position: relative;
+  z-index: 2;
+}
+
+.df-bat__line-positioner {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: 1;
+  display: block;
+  width: var(--df-bat-line-width);
+  max-width: none;
+  opacity: var(--df-bat-line-opacity);
+  pointer-events: none;
+  transform: translate(-50%, 0) translate(var(--df-bat-line-x), var(--df-bat-line-y)) rotate(var(--df-bat-line-rotation));
+  transform-origin: center;
+}
+
+.df-bat__line {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.df-bat[data-animation-enabled="on"] .df-bat__motion {
+  opacity: 0;
+  will-change: opacity, transform, clip-path;
+}
+
+.df-bat[data-animation="fade-up"] .df-bat__motion {
+  --df-bat-from-x: 0px;
+  --df-bat-from-y: var(--df-bat-distance);
+}
+
+.df-bat[data-animation="fade-down"] .df-bat__motion {
+  --df-bat-from-x: 0px;
+  --df-bat-from-y: calc(0px - var(--df-bat-distance));
+}
+
+.df-bat[data-animation="fade-left"] .df-bat__motion {
+  --df-bat-from-x: var(--df-bat-distance);
+  --df-bat-from-y: 0px;
+}
+
+.df-bat[data-animation="fade-right"] .df-bat__motion {
+  --df-bat-from-x: calc(0px - var(--df-bat-distance));
+  --df-bat-from-y: 0px;
+}
+
+.df-bat[data-animation="fade"] .df-bat__motion,
+.df-bat[data-animation="reveal"] .df-bat__motion {
+  --df-bat-from-x: 0px;
+  --df-bat-from-y: 0px;
+}
+
+.df-bat[data-animation="zoom"] .df-bat__motion {
+  --df-bat-from-x: 0px;
+  --df-bat-from-y: 0px;
+  --df-bat-from-scale: .82;
+}
+
+.df-bat[data-animation="reveal"] .df-bat__motion {
+  clip-path: inset(0 100% 0 0);
+}
+
+.df-bat.is-visible[data-animation-enabled="on"] .df-bat__text-two {
+  animation: df-bat-enter var(--df-bat-duration) var(--df-bat-easing) var(--df-bat-delay) both;
+}
+
+.df-bat.is-visible[data-animation-enabled="on"] .df-bat__line {
+  animation: df-bat-enter var(--df-bat-duration) var(--df-bat-easing) var(--df-bat-line-delay) both;
+}
+
+.df-bat.is-visible[data-animation="reveal"] .df-bat__motion {
+  animation-name: df-bat-reveal;
+}
+
+.df-bat.has-animation-loop.is-visible .df-bat__motion {
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.df-bat.is-animation-disabled .df-bat__motion {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+@keyframes df-bat-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--df-bat-from-x, 0), var(--df-bat-from-y, 0)) scale(var(--df-bat-from-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes df-bat-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 980px) {
+  .df-bat--right .df-bat__inner,
+  .df-bat--left .df-bat__inner {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-bat[data-animation-enabled="on"] .df-bat__motion {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    animation: none !important;
+  }
+}

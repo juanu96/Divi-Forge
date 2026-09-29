@@ -1,0 +1,27 @@
+# Browser tests and temporary artifacts
+.playwright-cli/
+test-results/
+playwright-report/
+screenshots/
+*.log
+*.tmp
+
+# Regenerable dependencies
+node_modules/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+auth.json
+storage-state.json
+
+# Generated packages
+*.zip

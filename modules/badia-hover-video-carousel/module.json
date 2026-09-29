@@ -1,0 +1,16 @@
+{
+    "name": "divi-forge/df-badia-hover-video-carousel",
+    "d4Shortcode": "df_badia_hover_video_carousel",
+    "moduleClassName": "et_pb_df_badia_hover_video_carousel",
+    "moduleOrderClassName": "et_pb_df_badia_hover_video_carousel",
+    "title": "Badia Hover Video Carousel",
+    "titles": "Badia Hover Video Carousels",
+    "category": "Divi Forge",
+    "childrenName": [
+        "divi-forge/df-badia-hover-video-slide"
+    ],
+    "attributes": {},
+    "version": "0.6.19",
+    "childModuleName": "divi-forge/df-badia-hover-video-slide",
+    "childModuleTitle": "Badia Hover Video Slide"
+}

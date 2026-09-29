@@ -1,0 +1,16 @@
+{
+    "name": "divi-forge/df-product-hero-slider",
+    "d4Shortcode": "df_product_hero_slider",
+    "moduleClassName": "et_pb_df_product_hero_slider",
+    "moduleOrderClassName": "et_pb_df_product_hero_slider",
+    "title": "Product Hero Slider",
+    "titles": "Product Hero Sliders",
+    "category": "Divi Forge",
+    "childrenName": [
+        "divi-forge/df-product-hero-slide"
+    ],
+    "attributes": {},
+    "version": "0.6.19",
+    "childModuleName": "divi-forge/df-product-hero-slide",
+    "childModuleTitle": "Product Hero Slide"
+}

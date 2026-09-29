@@ -1,0 +1,16 @@
+{
+    "name": "divi-forge/df-history-collage",
+    "d4Shortcode": "df_history_collage",
+    "moduleClassName": "et_pb_df_history_collage",
+    "moduleOrderClassName": "et_pb_df_history_collage",
+    "title": "Badia History Collage",
+    "titles": "Badia History Collage",
+    "category": "Divi Forge",
+    "childrenName": [
+        "divi-forge/df-history-collage-item"
+    ],
+    "attributes": {},
+    "version": "0.6.19",
+    "childModuleName": "divi-forge/df-history-collage-item",
+    "childModuleTitle": "History Collage Item"
+}

@@ -1,0 +1,19 @@
+{
+    "name": "divi-forge/df-badia-grid-image",
+    "d4Shortcode": "df_badia_grid_image",
+    "moduleClassName": "et_pb_df_badia_grid_image",
+    "moduleOrderClassName": "et_pb_df_badia_grid_image",
+    "title": "Badia Grid Image",
+    "titles": "Badia Grid Images",
+    "category": "Divi Forge",
+    "childrenName": [
+        "divi-forge/df-badia-grid-image-item",
+        "divi-forge/df-badia-animated-text"
+    ],
+    "attributes": {},
+    "version": "0.6.19",
+    "childModuleName": "divi-forge/df-badia-grid-image-item",
+    "childModuleTitle": "Badia Grid Image Item",
+    "allowAllElements": true,
+    "nestable": true
+}

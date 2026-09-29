@@ -1,0 +1,12 @@
+{
+    "name": "divi-forge/df-better-ingredients",
+    "d4Shortcode": "df_better_ingredients",
+    "moduleClassName": "et_pb_df_better_ingredients",
+    "moduleOrderClassName": "et_pb_df_better_ingredients",
+    "title": "Better Ingredients",
+    "titles": "Better Ingredients",
+    "category": "Divi Forge",
+    "childrenName": [],
+    "attributes": {},
+    "version": "0.6.19"
+}

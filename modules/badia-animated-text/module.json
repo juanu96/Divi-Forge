@@ -1,0 +1,12 @@
+{
+    "name": "divi-forge/df-badia-animated-text",
+    "d4Shortcode": "df_badia_animated_text",
+    "moduleClassName": "et_pb_df_badia_animated_text",
+    "moduleOrderClassName": "et_pb_df_badia_animated_text",
+    "title": "Badia Animated Text",
+    "titles": "Badia Animated Text",
+    "category": "Divi Forge",
+    "childrenName": [],
+    "attributes": {},
+    "version": "0.6.19"
+}

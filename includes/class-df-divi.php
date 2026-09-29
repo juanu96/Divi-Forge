@@ -4,8 +4,7 @@ if (!defined('ABSPATH')) exit;
 final class DF_Divi {
 
   public static function is_divi_active(): bool {
-    // Divi Theme o Divi Builder plugin suelen exponer ET_CORE_VERSION / ET_BUILDER_VERSION
-    return defined('ET_CORE_VERSION') || defined('ET_BUILDER_VERSION') || class_exists('ET_Builder_Module');
+    return defined('ET_CORE_VERSION') || defined('ET_BUILDER_VERSION');
   }
 
   public static function get_builder_version(): string {
@@ -15,17 +14,15 @@ final class DF_Divi {
   }
 
   /**
-   * Detección pragmática:
-   * - Si el builder version es >= 5.0.0 => Divi 5
-   * - O si existe algún “hook/objeto” del API JS (lo manejamos del lado JS también)
+   * Divi Forge is Divi 5-only. Older builder versions are intentionally unsupported.
    */
   public static function is_v5(): bool {
     $v = self::get_builder_version();
-    return version_compare($v, '5.0.0', '>=');
+    return version_compare($v, '5.0.0', '>=') || preg_match('/^5(?:\.|-|$)/', $v) === 1;
   }
 
   /**
-   * Detecta request de Visual Builder (Divi 4/5) en frontend/admin/AJAX.
+   * Detecta requests del Visual Builder de Divi 5 en frontend/admin/AJAX.
    */
   public static function is_visual_builder_request(): bool {
     if (function_exists('et_core_is_fb_enabled') && et_core_is_fb_enabled()) {

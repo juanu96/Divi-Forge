@@ -1,0 +1,18 @@
+{
+    "name": "divi-forge/df-badia-menu",
+    "d4Shortcode": "df_badia_menu",
+    "moduleClassName": "et_pb_df_badia_menu",
+    "moduleOrderClassName": "et_pb_df_badia_menu",
+    "title": "Badia Menu",
+    "titles": "Badia Menu",
+    "category": "Divi Forge",
+    "childrenName": [
+        "divi/social-media-follow"
+    ],
+    "attributes": {},
+    "version": "0.6.19",
+    "childModuleName": "divi/social-media-follow",
+    "childModuleTitle": "Social Media Follow",
+    "allowAllElements": true,
+    "nestable": true
+}

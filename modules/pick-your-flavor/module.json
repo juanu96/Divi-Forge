@@ -1,0 +1,16 @@
+{
+    "name": "divi-forge/df-pick-your-flavor",
+    "d4Shortcode": "df_pick_your_flavor",
+    "moduleClassName": "et_pb_df_pick_your_flavor",
+    "moduleOrderClassName": "et_pb_df_pick_your_flavor",
+    "title": "Pick Your Flavor",
+    "titles": "Pick Your Flavor",
+    "category": "Divi Forge",
+    "childrenName": [
+        "divi-forge/df-pick-your-flavor-item"
+    ],
+    "attributes": {},
+    "version": "0.6.19",
+    "childModuleName": "divi-forge/df-pick-your-flavor-item",
+    "childModuleTitle": "Pick Your Flavor Item"
+}
